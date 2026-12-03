@@ -9,6 +9,9 @@ type SentimentResult = {
   probs: number[];
 };
 
+// Urutan sama dengan `labels` di backend/app.py
+const CLASS_NAMES = ["Negatif", "Netral", "Positif"];
+
 export default function HomePage() {
   const [text, setText] = useState("");
   const [result, setResult] = useState<SentimentResult | null>(null);
@@ -178,7 +181,7 @@ export default function HomePage() {
                   <ul className="probs-list">
                     {result.probs.map((p, i) => (
                       <li key={i}>
-                        <span>Kelas {i + 1}</span>
+                        <span>{CLASS_NAMES[i] ?? `Kelas ${i + 1}`}</span>
                         <span>{(p * 100).toFixed(2)}%</span>
                       </li>
                     ))}

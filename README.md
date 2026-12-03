@@ -44,11 +44,9 @@ Model mengklasifikasikan teks ke dalam tiga label berikut:
 ## ⚙️ Tahapan Preprocessing Data
 
 1. Casefolding
-2. Menghapus link dan simbol
-3. Tokenisasi
-4. Menghapus stopword
-5. Normalisasi kata
-6. Vektorisasi teks
+2. Menghapus link, mention, emoji, dan simbol
+3. Meringkas karakter yang berulang
+4. Tokenisasi dan vektorisasi dengan tokenizer IndoBERT
 
 ---
 
@@ -108,7 +106,7 @@ Model terbaik disimpan dan digunakan untuk prediksi serta deployment.
 
 * Dataset: https://github.com/rizalespe/Dataset-Sentimen-Analisis-Bahasa-Indonesia
 * Repository GitHub: https://github.com/muhammadhizqilalfi/project-AI-BERT
-* Vercel (FrontEnd): https://vercel.com/alfihzqls-projects/bert-sentiment-analysis 
+* Vercel (FrontEnd): https://bert-sentiment-analysis-two.vercel.app 
 * Huggingface space (BackEnd + Model): https://huggingface.co/spaces/arufii12/api-bert 
 
 ---

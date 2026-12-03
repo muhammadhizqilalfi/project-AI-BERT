@@ -43,13 +43,14 @@ model.to(device)
 model.eval()
 
 labels = ["Negative", "Neutral", "Positive"]
+MAX_LEN = 128  # samakan dengan MAX_LEN di ml/train/train_bert.py
 
 # ========================
 # ENDPOINT PREDIKSI
 # ========================
 @app.post("/predict")
 def predict(payload: InputText):
-    encoded = tokenizer(payload.text, return_tensors="pt", truncation=True, padding=True).to(device)
+    encoded = tokenizer(payload.text, return_tensors="pt", truncation=True, padding=True, max_length=MAX_LEN).to(device)
     with torch.no_grad():
         logits = model(**encoded).logits
         probs = F.softmax(logits, dim=-1)[0].cpu().numpy()

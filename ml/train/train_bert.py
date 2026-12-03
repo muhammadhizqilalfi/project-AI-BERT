@@ -200,7 +200,7 @@ def main():
     trainer = Trainer(
         model=model,
         args=args,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         train_dataset=ds["train"],
         eval_dataset=ds["test"],
         compute_metrics=compute_metrics

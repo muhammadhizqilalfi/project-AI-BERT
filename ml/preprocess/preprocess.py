@@ -108,7 +108,7 @@ def main():
         "negatif": -1
     }
 
-    if df[label_col].dtype == object:
+    if not pd.api.types.is_numeric_dtype(df[label_col]):
         df[label_col] = df[label_col].str.lower().map(label_mapping)
 
     df = df[df[label_col].isin([-1, 0, 1])]
